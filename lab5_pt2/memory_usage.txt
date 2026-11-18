@@ -1,0 +1,19 @@
+Lab 5 Part 2 - ATmega328P Memory Usage
+======================================
+
+Measured with:
+  /Applications/microchip/xc8/v3.10/avr/bin/avr-size -C --mcu=atmega328p out/lab5_pt2/default.elf
+
+Custom UART print version (current main.c)
+  Program/Flash: 1922 bytes (5.9% full)
+  Data/SRAM:      189 bytes (9.2% full)
+
+Regular stdio version (printf + scanf)
+  Program/Flash: 9874 bytes (30.1% full)
+  Data/SRAM:      232 bytes (11.3% full)
+
+Note: The regular stdio measurement uses the same UART stream setup and
+name/number interaction as the handout. Rebuild the relevant version before
+rerunning avr-size; the command measures the currently built ELF file.
+Both versions are in main.c; set USE_CUSTOM_UART to 1 (custom) or 0 (stdio).
+The stdio version echoes typed characters back, like the custom version.

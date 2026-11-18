@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"path": "../lab4"
+		},
+		{
+			"name": "lab4_pt2",
+			"path": "."
+		}
+	],
+	"settings": {
+		"mplab.clangd.compileCommandsDir": "${workspaceFolder}/_build/lab4/default",
+		"mplab.clangd.arguments": [
+			"--header-insertion=never"
+		],
+		"mplab.clangd.path": "/Applications/microchip/xc8/v3.10/bin/xc8-clangd",
+		"C_Cpp.intelliSenseEngine": "disabled"
+	}
+}

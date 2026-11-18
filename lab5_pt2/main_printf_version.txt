@@ -1,0 +1,58 @@
+/*
+ * Regular stdio comparison version.
+ * Kept as a .txt file so MPLAB does not compile a second main() function.
+ */
+#include <stdio.h>
+#include <avr/io.h>
+
+static int uart_putchar(char character, FILE *stream)
+{
+    (void)stream;
+    while (!(UCSR0A & (1 << UDRE0))) {
+    }
+    UDR0 = character;
+    return 0;
+}
+
+static int uart_getchar(FILE *stream)
+{
+    (void)stream;
+    while (!(UCSR0A & (1 << RXC0))) {
+    }
+    return UDR0;
+}
+
+static FILE uart_output = FDEV_SETUP_STREAM(uart_putchar, NULL, _FDEV_SETUP_WRITE);
+static FILE uart_input = FDEV_SETUP_STREAM(NULL, uart_getchar, _FDEV_SETUP_READ);
+
+static void init_uart(void)
+{
+    UBRR0 = 16;
+    UCSR0B = (1 << RXEN0) | (1 << TXEN0);
+    stdout = &uart_output;
+    stdin = &uart_input;
+}
+
+int main(void)
+{
+    char name[32];
+    int number;
+
+    init_uart();
+    printf("System Booted\r\n");
+    printf("Hello there. What is your name?\r\n");
+    if (scanf("%31s", name) != 1) {
+        for (;;) {
+        }
+    }
+
+    printf("Alright %s, what is a number?\r\n", name);
+    if (scanf("%d", &number) == 1) {
+        printf("OK, %s, did you pick %d?\r\n", name, number);
+    } else {
+        printf("Look %s - I said a number. Try again.\r\n", name);
+    }
+
+    for (;;) {
+    }
+}

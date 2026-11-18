@@ -1,0 +1,9 @@
+{
+    "mplab.clangd.compileCommandsDir": "${workspaceFolder}/_build/lab5_pt2/default",
+    "mplab.clangd.arguments": [
+        "--header-insertion=never"
+    ],
+    "mplab.clangd.path": "/Applications/microchip/xc8/v3.10/bin/xc8-clangd",
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "cmake.sourceDirectory": "/Users/julialilley/microprocessors/lab5_pt2/cmake/lab5_pt2/default"
+}
