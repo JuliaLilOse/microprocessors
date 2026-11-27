@@ -1,0 +1,64 @@
+{
+    "version": "1.9",
+    "configurations": [
+        {
+            "name": "default",
+            "id": "conf1",
+            "device": "ATmega328P",
+            "imagePath": "./out/lab_6/default.elf",
+            "packs": [
+                {
+                    "name": "ATmega_DFP",
+                    "vendor": "Microchip",
+                    "version": "3.6.299"
+                }
+            ],
+            "fileSet": "default",
+            "toolchain": "default-XC8"
+        },
+        {
+            "name": "slave",
+            "id": "conf2",
+            "device": "ATmega328P",
+            "imagePath": "./out/lab_6/slave.elf",
+            "packs": [
+                {
+                    "name": "ATmega_DFP",
+                    "vendor": "Microchip",
+                    "version": "3.6.299"
+                }
+            ],
+            "fileSet": "slave",
+            "toolchain": "default-XC8"
+        }
+    ],
+    "propertyGroups": [
+        {
+            "name": "default-XC8",
+            "type": "toolchain",
+            "provider": "microchip.toolchains:xc8@3.10",
+            "properties": {
+                "HI-TECH-COMP.optimization-level": "-O1",
+                "HI-TECH-COMP.define-macros": "F_CPU=16000000UL"
+            }
+        }
+    ],
+    "fileSets": [
+        {
+            "name": "default",
+            "files": [
+                {
+                    "include": "main.c"
+                }
+            ]
+        },
+        {
+            "name": "slave",
+            "files": [
+                {
+                    "include": "slave.c"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+# Microprocessor lab instructions
+
+- Treat the lab handout as the source of truth. Before writing code or advising on wiring, read the relevant pages and inspect the actual schematics, code screenshots, and pin labels. If a figure is inaccessible, say what is missing and ask for the relevant page or screenshot before filling in details.
+- When asked to follow the lab code exactly, preserve the sample's statements, timing, register settings, and execution order. Put any necessary compiler settings in the project configuration where possible. Ask before substituting code, timing, components, or a different procedure.
+- When diagnosing hardware, verify one thing at a time. Check the actual board, firmware filename, and upload result before attributing a symptom to the code or wiring. For this lab, `default.hex` is for the master and `slave.hex` is for the board with the LED. The generic VS Code upload task picks the newest HEX file, so verify the filename against the connected board.
+- Give one concrete next action at a time during live troubleshooting. Use the names visible in the handout, project, and UI. Report the last stage you verified, such as build, upload, or observed behavior.
